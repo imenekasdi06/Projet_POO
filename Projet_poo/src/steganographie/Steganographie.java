@@ -14,7 +14,7 @@ public class Steganographie {
     public static final String tagFin= "«STG";
     /**
      * Charge une image et vérifie qu'elle possède un canal alpha.
-     * @param path le chemin du fichier png exemple : D:\Downloads\image.png
+     * @param path le chemin du fichier png exemple : "test-image/image.png"
      * @throws  IOException
       */
     public static BufferedImage load(String path)throws IOException{
@@ -47,7 +47,7 @@ public class Steganographie {
         int g = (p>>>8)&0xFC | (b>>>2)&3;
         int bl=p&0xFC | b &3;
         //On remet tout en place
-        int rgb= (a<<24)|(r<<16)|(p<<8)|bl ;
+        int rgb= (a<<24)|(r<<16)|(g<<8)|bl ;
              img.setRGB(x,y,rgb);
 
     }
@@ -127,17 +127,17 @@ public class Steganographie {
 
         for(int k=0 ;k<tagDebut.length();k++){
             if(readByte(img,k)!=tagDebut.charAt(k)){
-                throw new IllegalArgumentException("Cette image ne contient aucun message cache");
+                throw new IllegalStateException("Cette image ne contient aucun message cache");
             }
         }
         String text= "";
         int i= tagDebut.length();
-        while(i+tagFin.length()<capacity && !findTagFin(img,i) ){
+        while(i+tagFin.length()<=capacity && !findTagFin(img,i) ){
            text= text + (char)readByte(img,i);
            i++;
         }
-        if(i+tagFin.length()<capacity ){
-            throw new IllegalArgumentException("Tag de fin introuvable");
+        if(i+tagFin.length()>capacity){
+            throw new IllegalStateException("Tag de fin introuvable");
         }
         return text;
     }
