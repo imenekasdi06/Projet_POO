@@ -1,6 +1,10 @@
 package fichiers;
 
 import javax.imageio.ImageIO;
+
+import metadata.ImageMetadata;
+import metadata.MetadataReader;
+
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -27,5 +31,18 @@ public class OutilsImage {
             }
         }
         ImageIO.write(img, "png", new File(path));
+    }
+    
+    /** Lit une image et affiche ses métadonnées EXIF. */
+  
+    /** Vérifie que la lecture d'un fichier invalide lève bien une IOException. */
+    public static void testerFichierInvalide(MetadataReader reader, String titre, String chemin) {
+        System.out.println("=== " + titre + " (" + chemin + ") ===");
+        try {
+            reader.read(Path.of(chemin));
+            System.err.println("Echec : le fichier invalide a été accepté");
+        } catch (IOException e) {
+            System.out.println("OK, fichier refusé : " + e.getMessage());
+        }
     }
 }
